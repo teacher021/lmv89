@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Listening Comprehension - Interactive Exercise</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#eef5fb;
+    margin:40px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,.15);
+}
+
+h2{
+    color:#0b72c7;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th{
+    background:#b9d9f4;
+    padding:12px;
+    border:1px solid #999;
+}
+
+td{
+    border:1px solid #999;
+    padding:10px;
+}
+
+input{
+    width:95%;
+    padding:8px;
+    font-size:15px;
+}
+
+.buttons{
+    margin-top:20px;
+}
+
+button{
+    padding:10px 20px;
+    font-size:16px;
+    cursor:pointer;
+    border:none;
+    border-radius:6px;
+    margin-right:10px;
+}
+
+.check{
+    background:#28a745;
+    color:white;
+}
+
+.reset{
+    background:#dc3545;
+    color:white;
+}
+
+.correct{
+    background:#d4edda;
+}
+
+.incorrect{
+    background:#f8d7da;
+}
+
+.feedback{
+    font-weight:bold;
+    margin-left:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Listening Comprehension</h2>
+
+<p>
+<b>Listen to five students talk about themselves.</b><br>
+Complete the chart with their <b>talent or hobby</b> and <b>favorite subject</b>.
+</p>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Talent or hobby</th>
+<th>Favorite subject</th>
+</tr>
+
+<tr>
+<td>Arielle Novak</td>
+
+<td>
+<input id="a1" value="solving puzzles">
+<span id="f1" class="feedback"></span>
+</td>
+
+<td>
+<input id="a2">
+<span id="f2" class="feedback"></span>
+</td>
+</tr>
+
+<tr>
+<td>Lee Brody</td>
+
+<td>
+<input id="b1">
+<span id="f3" class="feedback"></span>
+</td>
+
+<td>
+<input id="b2">
+<span id="f4" class="feedback"></span>
+</td>
+</tr>
+
+<tr>
+<td>Celina Martinez</td>
+
+<td>
+<input id="c1">
+<span id="f5" class="feedback"></span>
+</td>
+
+<td>
+<input id="c2">
+<span id="f6" class="feedback"></span>
+</td>
+</tr>
+
+<tr>
+<td>Kate Arnold</td>
+
+<td>
+<input id="d1">
+<span id="f7" class="feedback"></span>
+</td>
+
+<td>
+<input id="d2">
+<span id="f8" class="feedback"></span>
+</td>
+</tr>
+
+<tr>
+<td>Sean Benson</td>
+
+<td>
+<input id="e1">
+<span id="f9" class="feedback"></span>
+</td>
+
+<td>
+<input id="e2">
+<span id="f10" class="feedback"></span>
+</td>
+</tr>
+
+</table>
+
+<div class="buttons">
+
+<button class="check" onclick="checkAnswers()">Check Answers</button>
+
+<button class="reset" onclick="location.reload()">Reset</button>
+
+</div>
+
+</div>
+
+<script>
+
+// ====== ANSWER KEY ======
+// Replace these answers with the correct ones from the audio.
+
+const answers = {
+a1:"solving puzzles",
+a2:"math",
+b1:"",
+b2:"",
+c1:"",
+c2:"",
+d1:"",
+d2:"",
+e1:"",
+e2:""
+};
+
+function normalize(text){
+return text.trim().toLowerCase();
+}
+
+function check(id,feedback){
+
+let input=document.getElementById(id);
+
+let answer=answers[id];
+
+if(answer===""){
+document.getElementById(feedback).innerHTML="🟡";
+input.className="";
+return;
+}
+
+if(normalize(input.value)===normalize(answer)){
+input.className="correct";
+document.getElementById(feedback).innerHTML="✅";
+}else{
+input.className="incorrect";
+document.getElementById(feedback).innerHTML="❌";
+}
+
+}
+
+function checkAnswers(){
+
+check("a1","f1");
+check("a2","f2");
+check("b1","f3");
+check("b2","f4");
+check("c1","f5");
+check("c2","f6");
+check("d1","f7");
+check("d2","f8");
+check("e1","f9");
+check("e2","f10");
+
+}
+
+</script>
+
+</body>
+</html>
